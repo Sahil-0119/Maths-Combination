@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.5 Years of Us | A Cinematic Love Story</title>
+    <meta name="description" content="A cinematic romantic anniversary website celebrating our love story.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Dancing+Script:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Cinematic Loading Screen -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <div class="heart-loader"></div>
+            <p>Loading our memories...</p>
+        </div>
+    </div>
+
+    <!-- Gatekeeper Screen -->
+    <div id="gatekeeper" class="fullscreen-section gatekeeper-section">
+        <div class="gatekeeper-content glass-card">
+            <h2 class="cinematic-title accent-text gatekeeper-title">Do you love me?</h2>
+            <div class="gatekeeper-buttons">
+                <button id="gk-yes-btn" class="glass-btn glow-effect">Yes ❤️</button>
+                <button id="gk-no-btn" class="glass-btn">No 😢</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Player -->
+    <audio id="bg-music" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-beautiful-dream-493.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Floating Envelope Button -->
+    <button id="floating-letter-btn" class="glass-btn float-btn" aria-label="Open Letter" style="bottom: 90px; right: 30px; font-size: 1.5rem; padding: 0;">
+        💌
+    </button>
+
+    <!-- Floating Audio Toggle -->
+    <button id="audio-toggle" class="glass-btn float-btn" aria-label="Toggle Music">
+        <svg id="music-on" style="display:none;" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="music-off" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+    </button>
+
+    <!-- Canvas Background for Stars/Particles -->
+    <canvas id="stars-canvas"></canvas>
+
+    <!-- Section 1: Cinematic Intro Screen -->
+    <section id="intro" class="fullscreen-section">
+        <!-- Hanging Nameplate -->
+        <div class="nameplate-wrapper">
+            <div class="nameplate-container">
+                <div class="nameplate-string left"></div>
+                <div class="nameplate-string right"></div>
+                <div class="nameplate-board">
+                    <h2>Kashish</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="intro-content">
+            <h1 id="typewriter-text" class="cinematic-title"></h1>
+            <button id="enter-btn" class="glass-btn glow-effect hidden">Enter Our Story</button>
+        </div>
+        
+        <!-- Teasing Button -->
+        <button id="tease-btn" class="glass-btn tease-btn hidden">Hey Motu! 😜</button>
+        
+        <!-- Kissing Couple Button -->
+        <button id="kiss-couple-btn" class="glass-btn kiss-couple-btn hidden" aria-label="Kissing Couple">👩‍❤️‍💋‍👨</button>
+        <div class="scroll-indicator magical-scroll">
+            <div class="floating-heart-guide">
+                <div class="heart-pulse-icon">❤️</div>
+                <div class="trail-dots">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+            <p class="handwriting premium-scroll-text">Dive into our memories...</p>
+        </div>
+    </section>
+
+    <!-- Section 2: Our Story Timeline -->
+    <section id="timeline" class="section-padding">
+        <h2 class="section-title">Our Journey</h2>
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+
+            <div class="timeline-item left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card glass-card">
+                    <span class="timeline-date">The Beginning</span>
+                    <h3>The First Talk</h3>
+                    <p>I started following her on Instagram. It started with a simple hello, but little did we know it
+                        was the start of forever. We stayed up late just talking about everything and nothing.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item right">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card glass-card">
+                    <span class="timeline-date">14 Sept 2024</span>
+                    <h3>First Meet</h3>
+                    <p>Our first meet was on 14 Sept 2024 in Hisar in a room. My heart was racing, but the moment our
+                        eyes met, everything felt right. You felt like home instantly.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card glass-card">
+                    <span class="timeline-date">Growing Together</span>
+                    <h3>First Fight</h3>
+                    <p>We argued, we cried, but most importantly, we learned. It showed us that our love is stronger
+                        than any disagreement.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item right">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card glass-card">
+                    <span class="timeline-date">Countless Hours</span>
+                    <h3>Late Night Calls</h3>
+                    <p>Falling asleep to the sound of your breathing, sharing secrets in the dark. These are the moments
+                        I cherish the most.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item left">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card glass-card">
+                    <span class="timeline-date">Forever</span>
+                    <h3>Special Memories</h3>
+                    <p>1.5 years filled with laughter, tears, and unconditional love. And we're just getting started.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Memory Gallery -->
+    <section id="gallery" class="section-padding">
+        <h2 class="section-title">My little Angles</h2>
+        <div class="gallery-grid">
+            <div class="polaroid" data-caption="My beautiful angel.">
+                <img src="assets/kashish_1.jpeg" alt="My love" loading="lazy">
+                <div class="polaroid-caption">My Love</div>
+            </div>
+            <div class="polaroid" data-caption="A beautiful moment captured in time.">
+                <img src="2nd.jpeg" alt="Our moment" loading="lazy">
+                <div class="polaroid-caption">Sweet Memories</div>
+            </div>
+            <div class="polaroid" data-caption="You are my favorite memory.">
+                <img src="assets/3rd.jpeg" alt="Together" loading="lazy">
+                <div class="polaroid-caption">Forever</div>
+            </div>
+            <div class="polaroid" data-caption="Unforgettable moments.">
+                <img src="assets/1778992405110.png" alt="Cherished" loading="lazy">
+                <div class="polaroid-caption">Cherished</div>
+            </div>
+            <div class="polaroid" data-caption="Just us, being us.">
+                <img src="assets/Snapchat-58856268.jpg.jpeg" alt="Us" loading="lazy">
+                <div class="polaroid-caption">Us</div>
+            </div>
+            <div class="polaroid" data-caption="I never want to let go of this hand.">
+                <img src="assets/holding_hands.png" alt="Holding hands with fairy lights" loading="lazy">
+                <div class="polaroid-caption">Warmth</div>
+            </div>
+            <div class="polaroid" data-caption="Every walk with you feels cinematic.">
+                <img src="assets/cinematic_couple.png" alt="Cinematic walk down the street" loading="lazy">
+                <div class="polaroid-caption">Midnight Strolls</div>
+            </div>
+            <div class="polaroid demon-polaroid" data-caption="My sweet little demon, stealing my heart.">
+                <img src="assets/cute_demon.png" alt="Cute little demon holding a heart" loading="lazy">
+                <div class="polaroid-caption">Little Demon 😈</div>
+            </div>
+            <div class="polaroid monster-polaroid" data-caption="The cutest monster I've ever known.">
+                <img src="assets/cute_monster.png" alt="Cute fluffy monster" loading="lazy">
+                <div class="polaroid-caption">Cute Monster 👾</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fullscreen Image Modal -->
+    <div id="image-modal" class="modal">
+        <span class="close-modal">&times;</span>
+        <div class="modal-content glass-card">
+            <img id="modal-img" src="" alt="">
+            <p id="modal-caption" class="handwriting"></p>
+        </div>
+    </div>
+
+    <!-- Unrolling Scroll Modal -->
+    <div id="scroll-modal" class="modal">
+        <div class="scroll-wrapper">
+            <div class="scroll-top"></div>
+            <div class="scroll-paper">
+                <div class="scroll-content handwriting">
+                    <p>To My Little Demon ❤️</p><br>
+                    <p>Sometimes I wonder how someone so annoying, dramatic, cute, and lovable managed to become such an important part of my life 😭</p><br>
+                    <p>Kashish, you’ve slowly turned into one of my favorite parts of every day.<br>
+                    Whether it’s our random conversations, your angry bird moments, your mood swings, or the way you react to the smallest things — somehow, everything about you feels special to me.</p><br>
+                    <p>I know I tease you a lot.<br>
+                    Cute monster, little demon, angry bird… but honestly, those names are just my weird little way of showing affection. And seeing you get annoyed by them is still one of my favorite things 😌❤️</p><br>
+                    <p>You’ve given me so many moments that I genuinely cherish.<br>
+                    The laughs, the late-night talks, the chaos, the comfort — all of it means more to me than I can properly explain.</p><br>
+                    <p>There’s something very comforting about having you around.<br>
+                    Even on difficult days, talking to you somehow makes things feel lighter.</p><br>
+                    <p>And maybe I don’t always say it directly, but thank you…<br>
+                    for your care, your patience, your presence, and for being exactly the person you are.</p><br>
+                    <p>No matter where life takes us, I’ll always be grateful for the memories, smiles, and beautiful moments connected to you.</p><br>
+                    <p>So this is just a small reminder for my favorite angry bird —<br>
+                    you are deeply appreciated, more than you probably realize ❤️</p><br>
+                    <p>— Yours,<br>
+                    The person who will continue teasing you forever 😭</p>
+                </div>
+                <button id="close-scroll-btn" class="glass-btn" style="margin-top: 2rem; margin-bottom: 1rem; color: #3e2723; border-color: #8b4513;">Fold Letter</button>
+            </div>
+            <div class="scroll-bottom"></div>
+        </div>
+    </div>
+
+    <!-- Section 4: Love Letter Section -->
+    <section id="love-letter" class="section-padding">
+        <div class="letter-container glass-card">
+            <div class="floating-demon">😈</div>
+            <div class="floating-monster">👾</div>
+            <div class="heart-particles-container"></div>
+            <h2 class="section-title">My Letter to You</h2>
+            <div class="letter-content handwriting">
+                <p id="letter-text">
+                    To my beautiful Kashish ✨,<br>
+                    My little demon 😈, my cute monster 👾,<br><br>
+                    यकीन नहीं होता कि हमारे साथ को 1.5 साल हो गए हैं।
+                    समय कैसे निकल गया पता ही नहीं चला, लेकिन तुम्हारे साथ बिताया हर पल आज भी मेरे दिल में वैसे ही बसा
+                    है।<br><br>
+                    
+                    <span class="accent-text" style="font-size: 1.1em; display: block; margin: 15px 0;">
+                        Roz tera intezaar hota hai, roz ye dil bekarar hota hai,<br>
+                        Kaash ke tum samajh sakte, ke chup rehne wale ko bhi kisi se pyaar hota hai..
+                    </span><br>
+
+                    तुम्हारे साथ बातें करना, हँसना, छोटी-छोटी बातों पर लड़ना, फिर मान जाना — ये सब मेरी ज़िंदगी के सबसे
+                    प्यारे हिस्सों में से हैं।<br>
+                    तुम्हारी मौजूदगी मेरे दिनों को हल्का और खूबसूरत बना देती है।
+                    कई बार बिना कुछ कहे भी तुम बहुत कुछ समझा देती हो, और शायद यही बात तुम्हें सबसे अलग बनाती है।
+
+                    Thank you मेरे जीवन में आने के लिए,
+                    और हर याद को इतना खास बनाने के लिए।
+
+                    बस इतना कहना है —
+                    जो भी समय हमने साथ बिताया है, वो मेरे लिए हमेशा बहुत कीमती रहेगा। ❤️<br><br>
+                    Yours forever.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Interactive Features -->
+    <section id="interactive" class="section-padding">
+        <h2 class="section-title">Our Time</h2>
+
+        <!-- Countdown Timer -->
+        <div class="countdown-container glass-card">
+            <h3>Together Since Day One</h3>
+            <div id="countdown" class="countdown">
+                <div class="time-box"><span id="days">00</span>
+                    <p>Days</p>
+                </div>
+                <div class="time-box"><span id="hours">00</span>
+                    <p>Hours</p>
+                </div>
+                <div class="time-box"><span id="minutes">00</span>
+                    <p>Mins</p>
+                </div>
+                <div class="time-box"><span id="seconds">00</span>
+                    <p>Secs</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cute Monster Buttons -->
+        <h3 class="subsection-title" style="margin-top: 4rem; text-align: center;">Play with Me!</h3>
+        <div class="monster-buttons-container" style="text-align: center; margin-top: 2rem; margin-bottom: 4rem; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+            <button id="kiss-monster-btn" class="glass-btn monster-btn demon-btn">
+                <span class="emoji">😈</span> Kiss Me!
+            </button>
+            <button id="happy-monster-btn" class="glass-btn monster-btn alien-btn">
+                <span class="emoji">👾</span> Make Me Happy!
+            </button>
+            <button id="miss-me-btn" class="glass-btn monster-btn miss-me-btn">
+                <span class="emoji">🥺</span> Click here when you miss me
+            </button>
+        </div>
+
+        <!-- Reasons Why I Love You Cards -->
+        <h3 class="subsection-title" style="margin-top: 4rem; text-align: center;">Why I Love You</h3>
+        <div class="reasons-container">
+            <div class="reason-card glass-card heartbeat-hover">
+                <span class="reason-number">01</span>
+                <p>The way your eyes crinkle when you laugh.</p>
+            </div>
+            <div class="reason-card glass-card heartbeat-hover">
+                <span class="reason-number">02</span>
+                <p>How you always know exactly how to make me smile.</p>
+            </div>
+            <div class="reason-card glass-card heartbeat-hover">
+                <span class="reason-number">03</span>
+                <p>Because with you, even doing nothing feels like everything.</p>
+            </div>
+            <div class="reason-card glass-card demon-card heartbeat-hover">
+                <span class="reason-number">😈</span>
+                <p>Because my little demon knows exactly how to drive me crazy, in the best way possible.</p>
+            </div>
+            <div class="reason-card glass-card monster-card heartbeat-hover">
+                <span class="reason-number">👾</span>
+                <p>Because my cute monster steals all my attention (and my heart).</p>
+            </div>
+        </div>
+
+        <!-- Secret Button -->
+        <div class="secret-container" style="text-align: center; margin-top: 4rem;">
+            <button id="secret-btn" class="glass-btn hidden-btn">Do Not Click</button>
+        </div>
+    </section>
+
+    <!-- Secret Modal -->
+    <div id="secret-modal" class="modal">
+        <span class="close-secret">&times;</span>
+        <div class="modal-content glass-card surprise-content">
+            <h2 class="cinematic-title accent-text">A Secret?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;">The secret is... I love you more today than I did yesterday, and I'll love you even more tomorrow.</p>
+            <p class="handwriting accent-text" style="font-size: 2rem; margin-top: 1.5rem; line-height: 1.5;">
+                फिक्र बता रही है मोहब्बत जिन्दा हैं<br>
+                फासलो से कह दो गुरूर ना करे
+            </p>
+            <div class="huge-heart">❤️</div>
+        </div>
+    </div>
+
+    <!-- Section 6: Final Cinematic Ending -->
+    <section id="ending" class="fullscreen-section">
+        <div class="ending-content">
+            <h2 id="ending-text-1" class="cinematic-title ending-text">And I’ll choose you again…</h2>
+            <h2 id="ending-text-2" class="cinematic-title ending-text">every single time.</h2>
+            <h1 id="ending-final" class="cinematic-title accent-text mt-2">Forever Yours ❤️</h1>
+        </div>
+    </section>
+
+    <!-- GSAP Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+
+    <!-- Main Logic -->
+    <script src="main.js"></script>
+</body>
+
+</html>
